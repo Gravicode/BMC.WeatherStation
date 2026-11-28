@@ -26,7 +26,16 @@ namespace UDPServer
         public int port { get; set; }
         public string payload { get; set; }
     }
-    class Model
+    /// <summary>Sama dengan SensorData di firmware BMC.WeatherStation.</summary>
+    public class SensorData
     {
+        public double WindSpeedAverage { get; set; }
+        public double WindDirection { get; set; }
+        public double WindSpeedMax { get; set; }
+        public double RainfallOneHour { get; set; }
+        public double RainfallOneDay { get; set; }
+        public double Temperature { get; set; }
+        public double Humidity { get; set; }
+        public double BarPressure { get; set; }
     }
 }
