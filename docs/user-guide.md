@@ -16,11 +16,10 @@ Semua kontrol memakai layar sentuh 4.3" FEZ Portal.
 
 Layar pembuka menampilkan animasi matahari terbit. Ketuk untuk langsung masuk menu.
 
-Menu utama punya 4 tile:
-- **Weather Station**
-- **Games Collection**
-- **Animation Gallery**
-- **Info**
+Menu utama punya 2 halaman. Geser layar ke kiri/kanan, atau ketuk panah kecil di tepi layar, untuk pindah halaman. Titik di bawah tile dan teks "geser untuk menu lainnya" menunjukkan posisi halaman. Saat menu pertama tampil, tile bergeser sedikit lalu kembali sebagai petunjuk bahwa menu bisa digeser.
+
+- **Halaman 1**: 4 tile, yaitu **Weather Station**, **Games Collection**, **Animation Gallery**, **Info**.
+- **Halaman 2**: kartu **Virtual Pet**, dengan pratinjau pet yang hidup dan statusnya (misalnya "Lapar!").
 
 Footer menampilkan status WiFi atau IP board.
 
@@ -88,6 +87,73 @@ Saat animasi berjalan:
 | Hujan Kode | Karakter hijau berjatuhan |
 | Kembang Api | Roket dan ledakan partikel di atas siluet kota |
 | Terowongan | Cincin berputar dengan perspektif |
+
+## Virtual Pet
+
+Pelihara pet seperti Tamagotchi. Pet terus hidup walaupun kamu membuka menu lain.
+
+### Pet yang bisa dipilih
+
+| Pet | Jenis | Gaya visual | Ciri khas |
+|---|---|---|---|
+| Robot | Robot | 3D metalik | Mata LED, roda, jet saat senang |
+| Naga | Hewan mistik | 2D vektor | Sayap mengepak, menyemburkan api saat remaja |
+| Rubah Roh (Kitsune) | Hewan mistik | 2D bercahaya | Ekor bertambah seiring usia, sampai 9 |
+| Bola Bulu (Mochi) | Hewan lucu berbulu | 2D berbulu | Kenyal, bulu bergoyang |
+| Alien | Alien | 3D jelly | Bermata satu, bertentakel, punya UFO mini saat dewasa |
+| Super Hero | Super hero | 2D jubah | Topeng dan jubah, bisa terbang saat dewasa |
+| Golem Kristal (Prisma) | Kristal hidup | 3D low-poly | Berputar dan warnanya berubah sesuai suasana hati |
+| Makhluk Retro (Bit) | Makhluk game | Pixel 8-bit | Serba kotak-kotak, ada koin |
+| Roh Kosmik (Nebula) | Kosmik | Partikel | Debu bintang yang mengorbit |
+| Dino Imut | Dinosaurus | 2D kartun | Duri warna-warni, ekor bergoyang |
+
+Pertama kali masuk, pilih pet dengan cara menggeser atau mengetuk panah. Ketuk pratinjau untuk melihat tiap tahap hidupnya, pilih nama, lalu ketuk **Adopsi Telur!**. Setiap pet punya sifat acak (Ceria, Rakus, Pemalas, Rapi, Petualang, Manja) yang memengaruhi kebutuhannya.
+
+### Siklus hidup
+
+Telur → Bayi → Anak → Remaja → Dewasa → Tua → mati → lahir kembali.
+
+| Tahap | Lama (kecepatan x1) |
+|---|---|
+| Telur | 1 menit. Ketuk telur untuk menghangatkannya supaya lebih cepat menetas. |
+| Bayi | sampai 30 menit. Kebutuhan turun lebih cepat. |
+| Anak | sampai 3 jam |
+| Remaja | sampai 8 jam |
+| Dewasa | sampai 32 jam |
+| Tua | sampai ±40–48 jam, berkurang 30 menit untuk tiap kesalahan perawatan |
+
+Pet bisa mati lebih cepat kalau kesehatannya habis karena kelaparan, kehausan, sakit, atau kurang perhatian. Setelah mati muncul layar **Kenangan** (nisan dan roh pet). Dari sana kamu bisa:
+- **Lahir Kembali**: spesies yang sama menjadi telur generasi berikutnya.
+- **Wujud Baru**: pilih spesies lain.
+
+Koin dibawa ke generasi berikutnya, dan silsilah tercatat di Info.
+
+### Layar pet
+
+- **Atas**: nama dan tahap, jumlah koin, dan chip kecepatan waktu (**x1 / x10 / x60 / x300**). Ketuk chip untuk mengganti kecepatan, berguna untuk demo.
+- **Bar kebutuhan**: Makan, Minum, Energi, Bersih, Senang, Sehat. Bar berkedip merah kalau di bawah 25%.
+- **Kamar**: tiap spesies punya habitat sendiri. Jendelanya mengikuti siang/malam kalau jam sudah sinkron. Gelembung pikiran muncul saat pet butuh sesuatu.
+- **Usap pet** dengan jari supaya ia senang (muncul hati).
+- **Ketuk kotoran** di lantai untuk membersihkan.
+
+| Tombol | Fungsi |
+|---|---|
+| Makan | Pilih **Makanan** (gratis) atau **Camilan** (1 koin, lebih membuat senang). Makanan khas tiap spesies. |
+| Minum | Mengisi rasa haus. |
+| Mandi | Shower menyala. **Gosok pet** dengan jari sampai bersih 100%, atau ketuk **Selesai**. |
+| Tidur | Menidurkan atau membangunkan pet; kamar jadi gelap. Pet bangun sendiri saat energi penuh, dan tertidur sendiri kalau kelelahan. |
+| Main | Minigame **Hujan Camilan**: geser jari untuk menggerakkan pet, tangkap bintang dan camilan, hindari awan petir. Skor menambah senang dan koin. |
+| Jalan | Jalan-jalan dengan pemandangan bergulir. Ketuk koin, bunga, dan kupu-kupu. Pet bisa bertemu teman pet lain. |
+| Obat | Menyembuhkan pet yang sakit. Rasanya pahit kalau pet tidak sedang sakit. |
+| Info | Detail pet: sifat, berat, umur, statistik, kesalahan perawatan, status penyimpanan, silsilah. Di sini juga ada tombol **Lepas & Adopsi Baru** (ketuk dua kali untuk konfirmasi). |
+
+Titik merah pada tombol menandakan aksi yang sedang dibutuhkan.
+
+### Penyimpanan
+
+Progres disimpan ke **microSD** (`\pet\pet.txt` dan cadangan `pet.bak`) tiap menit dan setiap ada kejadian penting.
+- Tanpa kartu, pet tetap bisa dimainkan tapi progres hilang saat board dimatikan. Info menampilkan peringatan, bukan error.
+- Kalau jam sudah sinkron SNTP, waktu selama board mati ikut dihitung saat menyala lagi, maksimal 24 jam waktu pet.
 
 ## Info
 

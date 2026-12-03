@@ -20,6 +20,9 @@ flowchart LR
 | **Games Collection** | 8 game sentuh: Tic Tac Toe, Empat Sejajar, Reversi, Memory Match, Brick Smash, Ular Neon, Sky Hopper, Meteor Defender. |
 | **Animation Gallery** | 12 animasi bergaya screensaver/visualizer: Spektrum, Osiloskop, Lissajous, Warp Bintang, Garis Mistis, Pipa Labirin, Labirin, Plasma, Api Unggun, Hujan Kode, Kembang Api, Terowongan. Mode Auto tersedia. |
 | **Info** | Detail board dan firmware, memori dan CPU live, status jaringan/LoRa/jam, serta kredit. |
+| **Virtual Pet** (geser menu ke kiri) | Tamagotchi dengan 10 pet: Robot (3D metalik), Naga, Rubah Roh, Bola Bulu, Alien (3D jelly), Super Hero, Golem Kristal (3D low-poly), Makhluk Retro (pixel 8-bit), Roh Kosmik (partikel), Dino. Siklus hidup telur → bayi → anak → remaja → dewasa → tua → mati → lahir kembali. Makan, minum, mandi (gosok layar), tidur, main (minigame), jalan-jalan, obat. Progres disimpan di microSD. |
+
+Menu utama punya beberapa halaman. Geser kiri/kanan (atau ketuk panah di tepi layar) untuk pindah halaman. Titik halaman di bawah tile menunjukkan posisi.
 
 Fitur lain:
 - WiFi, listener UDP, dan sinkron jam (SNTP) berjalan di background dan mencoba lagi otomatis.

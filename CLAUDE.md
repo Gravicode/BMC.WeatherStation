@@ -45,11 +45,19 @@ There are no unit tests.
   - They retry with backoff and expose status fields that the UI shows as banners or warnings. Never throw from them into the UI.
   - `TimeService` does SNTP and calls `Hardware.ShiftClock` so `Hardware.Millis` stays monotonic. Use `Hardware.Millis`, not `DateTime`, for timing.
 - **`Games/`**: each game extends `GameScreen`, which provides the header, restart, game-over overlay and best score, and implements `Reset/Step/Render/Down/Moved/Up/Swiped`. Games are registered in `Screens/GamesMenuScreen.cs`.
+- **`Pets/`**: Virtual Pet (Tamagotchi).
+  - `PetGame` is the static simulation and save/load. `PetArt`/`PetView` draw and animate the 10 species. `PetRoom` draws habitats. The `Pet*Screen` classes are the screens.
+  - Progress is saved to microSD via `PetStorage`. A missing card becomes a status string, never an exception.
+  - Pet time = real time × `PetGame.TimeScale`. `PetGame.Tick()` catches up from `Hardware.Millis`.
+  - Test species art on desktop by compiling `Pets/*.cs` + `Core/Mathx.cs` against a `System.Drawing` shim of `Gfx`.
+- **Main menu** has swipeable pages, handled inside `MainMenuScreen` via drag; `App.Swipe` is not used there. Page 1 is the original 4 tiles; page 2 is Virtual Pet. Add new menu pages by bumping `Pages`.
+- `App.Replace(screen)` navigates without pushing the current screen onto history.
 - **`Animations/`**: each animation extends `Anim` (`Init/Step/Render/Stop`) and is registered in `GalleryScreen.CreateAll()`. Per-pixel effects use `PixelCanvas`, a low-res bitmap stretched to full screen.
 - Hardware pins (FEZ Portal / SCM20260N):
   - Backlight PA15, user LED PB0, buzzer PB1 (PWM Controller3).
   - Touch on I2C1 with IRQ PG9.
   - WiFi ATWINC1500 on SPI3: CS PA6, IRQ PF10, RST PC3, EN PA8.
+  - microSD: `FEZPortal.StorageController.SdCard`, mounted with `GHIElectronics.TinyCLR.IO.FileSystem.Mount`.
 - Settings live in `Config.cs`: WiFi SSID/password, UDP port, time zone, watchdog. Set `EnableWatchdog=false` when debugging with breakpoints.
 
 ## TinyCLR gotchas

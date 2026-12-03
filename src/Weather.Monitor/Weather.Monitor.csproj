@@ -56,6 +56,19 @@
     <Compile Include="Games\SkyHopperGame.cs" />
     <Compile Include="Games\SnakeGame.cs" />
     <Compile Include="Games\TicTacToeGame.cs" />
+    <Compile Include="Pets\Pet.cs" />
+    <Compile Include="Pets\PetSpecies.cs" />
+    <Compile Include="Pets\PetStorage.cs" />
+    <Compile Include="Pets\PetGame.cs" />
+    <Compile Include="Pets\PetView.cs" />
+    <Compile Include="Pets\PetArt.cs" />
+    <Compile Include="Pets\PetArt2.cs" />
+    <Compile Include="Pets\PetRoom.cs" />
+    <Compile Include="Pets\PetHomeScreen.cs" />
+    <Compile Include="Pets\PetSelectScreen.cs" />
+    <Compile Include="Pets\PetPlayScreen.cs" />
+    <Compile Include="Pets\PetWalkScreen.cs" />
+    <Compile Include="Pets\PetMemorialScreen.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Properties\Resources.Designer.cs">
@@ -119,6 +132,12 @@
     </Reference>
     <Reference Include="GHIElectronics.TinyCLR.Drivers.FocalTech.FT5xx6">
       <HintPath>..\packages\GHIElectronics.TinyCLR.Drivers.FocalTech.FT5xx6.3.0.1.6000\lib\net48\GHIElectronics.TinyCLR.Drivers.FocalTech.FT5xx6.dll</HintPath>
+    </Reference>
+    <Reference Include="GHIElectronics.TinyCLR.Devices.Storage">
+      <HintPath>..\packages\GHIElectronics.TinyCLR.Devices.Storage.3.0.1.6000\lib\net48\GHIElectronics.TinyCLR.Devices.Storage.dll</HintPath>
+    </Reference>
+    <Reference Include="GHIElectronics.TinyCLR.IO">
+      <HintPath>..\packages\GHIElectronics.TinyCLR.IO.3.0.1.6000\lib\net48\GHIElectronics.TinyCLR.IO.dll</HintPath>
     </Reference>
     <Reference Include="GHIElectronics.TinyCLR.Native">
       <HintPath>..\packages\GHIElectronics.TinyCLR.Native.3.0.1.6000\lib\net48\GHIElectronics.TinyCLR.Native.dll</HintPath>

@@ -26,6 +26,7 @@ Single board computer GHI Electronics berbasis SoM **SCM20260N**. Sumber: https:
 | WiFi IRQ | PF10 | |
 | WiFi Reset | PC3 (aktif low) | |
 | WiFi Enable | PA8 | |
+| microSD | SD card controller (`FEZPortal.StorageController.SdCard`) | `Pets/PetStorage` (simpan Virtual Pet) |
 | Tombol LDR / APP | PE3 / PB7 | belum dipakai |
 
 ### Timing display

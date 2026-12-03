@@ -94,6 +94,13 @@ namespace Weather.Monitor.Core
             pendingIsBack = false;
         }
 
+        /// <summary>Ganti layar sekarang tanpa menyimpannya di riwayat (Back akan melewatinya).</summary>
+        public static void Replace(Screen s)
+        {
+            pending = s;
+            pendingIsBack = true;
+        }
+
         public static void Back()
         {
             if (history.Count == 0) return;

@@ -38,8 +38,35 @@ Weather.Monitor/
 │   └── TimeService.cs     Sinkron jam SNTP
 ├── Screens/          Splash, MainMenu, Weather, GamesMenu, Gallery (+AnimPlayer), Info
 ├── Games/            GameScreen (basis) + 8 game
+├── Pets/             Virtual Pet (lihat di bawah)
 └── Animations/       Anim + PixelCanvas (basis) + 12 animasi
 ```
+
+### Virtual Pet (`Pets/`)
+
+| File | Isi |
+|---|---|
+| `PetSpecies.cs` | Data statis 10 spesies (jenis, gaya, makanan, warna habitat, nama) dan sifat. |
+| `Pet.cs` | Status satu pet (kebutuhan 0..100, umur dalam "detik pet", tahap hidup) dan serialisasi `key=value`. |
+| `PetGame.cs` | Simulasi: penurunan kebutuhan, kotoran, sakit, kesehatan, kematian, aksi, lahir kembali, silsilah, simpan/muat, catch-up waktu offline. |
+| `PetStorage.cs` | Mount microSD (`FEZPortal.StorageController.SdCard`) dan baca/tulis file. Gagal mount atau tulis menjadi status, bukan exception. Mount dicoba lagi tiap 30 dtk. |
+| `PetArt.cs`, `PetArt2.cs` | Gambar tiap spesies dengan primitif `Gfx` dalam koordinat "unit" (u ke depan, v ke atas dari tanah) dengan skala, squash, dan arah hadap. Juga wajah ekspresif (`EyeState`/`MouthState`) dan telur. Prisma memakai proyeksi 3D, shading Lambert, dan painter's sort. Bit memakai sprite string. |
+| `PetView.cs` | Animasi hidup: jalan sendiri, kedip, napas, melayang/lompat, ekspresi dari mood/aksi, quirk khas spesies, partikel (hati, Zzz, gelembung, api, remah, koin), item makanan. |
+| `PetRoom.cs` | Habitat per spesies + jendela siang/malam + mode gelap saat tidur. |
+| `PetHomeScreen.cs`, `PetSelectScreen.cs`, `PetPlayScreen.cs`, `PetWalkScreen.cs`, `PetMemorialScreen.cs` | Layar-layar Virtual Pet. |
+
+Waktu pet = waktu nyata × `PetGame.TimeScale` (1/10/60/300).
+- `PetGame.Tick()` dipanggil tiap frame oleh layar pet, dan oleh menu utama setelah halaman pet pernah dibuka. Selisih `Hardware.Millis` disimulasikan dalam potongan 60 detik pet, jadi waktu di layar lain ikut terhitung.
+- Waktu saat board mati dihitung dari `SavedUtcTicks`, hanya bila SNTP sinkron.
+
+`App.Replace(screen)` dipakai untuk berpindah tanpa menyimpan layar sekarang di riwayat, misalnya pilih pet → rumah, atau rumah → kenangan.
+
+### Menu utama berhalaman
+
+`MainMenuScreen` menangani geser sendiri lewat TouchDown/Move/Up. Tile mengikuti jari, dengan efek karet di halaman pertama dan terakhir, lalu berpindah halaman bila digeser ≥60 px.
+- Halaman 1 tidak berubah: 4 tile.
+- Halaman 2 adalah kartu Virtual Pet.
+- Petunjuk geser: titik halaman, teks, panah berdenyut di tepi, dan animasi "intip" sekali saat menu pertama tampil.
 
 ### Rendering
 
