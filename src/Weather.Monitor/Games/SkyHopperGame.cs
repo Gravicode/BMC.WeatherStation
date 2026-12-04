@@ -5,7 +5,7 @@ using Weather.Monitor.Core;
 namespace Weather.Monitor.Games
 {
     /// <summary>Sky Hopper: ketuk untuk menaikkan drone, lewati celah menara kristal. Latar parallax.</summary>
-    internal class SkyHopperGame : GameScreen
+    public class SkyHopperGame : GameScreen
     {
         const int N = 4, GateW = 34;
         readonly double[] gx = new double[N];

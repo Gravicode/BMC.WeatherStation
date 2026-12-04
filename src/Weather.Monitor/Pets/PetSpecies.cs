@@ -2,12 +2,12 @@ using System.Drawing;
 
 namespace Weather.Monitor.Pets
 {
-    internal enum Species { Robot, Dragon, Kitsune, Mochi, Alien, Hero, Prisma, Bit, Nebula, Dino }
+    public enum Species { Robot, Dragon, Kitsune, Mochi, Alien, Hero, Prisma, Bit, Nebula, Dino }
 
-    internal enum Stage { Egg, Baby, Child, Teen, Adult, Elder }
+    public enum Stage { Egg, Baby, Child, Teen, Adult, Elder }
 
     /// <summary>Data statis tiap spesies: nama, jenis, gaya visual, makanan, warna habitat.</summary>
-    internal class SpeciesInfo
+    public class SpeciesInfo
     {
         public Species Id;
         public string Kind;      // jenis makhluk
@@ -128,7 +128,7 @@ namespace Weather.Monitor.Pets
         }
     }
 
-    internal static class Personality
+    public static class Personality
     {
         public static readonly string[] Names = { "Ceria", "Rakus", "Pemalas", "Rapi", "Petualang", "Manja" };
         public static readonly string[] Desc =

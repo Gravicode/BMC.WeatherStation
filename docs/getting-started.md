@@ -56,6 +56,18 @@ Build tanpa membuka Visual Studio (cek compile saja, tanpa deploy):
 
 Ini bisa jalan karena package `GHIElectronics.TinyCLR.Core` sudah menyediakan mscorlib TinyCLR.
 
+### Deploy dari command line (tanpa Visual Studio)
+
+Pakai mini tool [`tools/TinyClrDeploy`](../tools/TinyClrDeploy/README.md). Tool ini membuat file `.pe`, mengirimnya ke board lewat USB, lalu me-reboot board.
+
+```bash
+dotnet build tools/TinyClrDeploy -c Release                       # sekali saja
+"C:/Program Files/Microsoft Visual Studio/2022/Community/Msbuild/Current/Bin/MSBuild.exe" src/Weather.Monitor/Weather.Monitor.csproj -v:m
+tools/TinyClrDeploy/bin/Release/net48/tinyclr-deploy.exe src/Weather.Monitor --monitor 20
+```
+
+`--monitor 20` menampilkan status assembly di board dan output `Debug.WriteLine` selama 20 detik, termasuk stack trace exception.
+
 ## 5. Uji tanpa stasiun LoRa
 
 Ada dua cara.

@@ -4,7 +4,7 @@ using System.Drawing;
 namespace Weather.Monitor.Core
 {
     /// <summary>Helper matematika cepat (tabel sinus integer, warna HSV, easing).</summary>
-    internal static class Mathx
+    public static class Mathx
     {
         /// <summary>sin dalam skala 1024 untuk sudut 0..1023 (satu putaran = 1024).</summary>
         public static readonly int[] SinTab = new int[1024];

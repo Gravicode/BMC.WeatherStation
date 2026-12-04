@@ -8,7 +8,7 @@ namespace Weather.Monitor.Animations
     /// Sumber "musik" sintetis untuk visualizer: kick drum, bass, melodi dan noise,
     /// menghasilkan spektrum & gelombang yang terasa hidup tanpa input audio.
     /// </summary>
-    internal static class SynthMusic
+    public static class SynthMusic
     {
         public const int Bands = 32;
         public static readonly double[] Spectrum = new double[Bands];
@@ -53,7 +53,7 @@ namespace Weather.Monitor.Animations
     }
 
     /// <summary>Visualizer spektrum gaya pemutar musik klasik: bar LED bersegmen + puncak jatuh + pantulan.</summary>
-    internal class SpectrumAnim : Anim
+    public class SpectrumAnim : Anim
     {
         public override string Name => "Spektrum";
         public override string Desc => "Visualizer bar LED";
@@ -106,7 +106,7 @@ namespace Weather.Monitor.Animations
     }
 
     /// <summary>Osiloskop dua kanal dengan efek glow dan grid fosfor.</summary>
-    internal class ScopeAnim : Anim
+    public class ScopeAnim : Anim
     {
         public override string Name => "Osiloskop";
         public override string Desc => "Gelombang stereo";
@@ -142,7 +142,7 @@ namespace Weather.Monitor.Animations
     }
 
     /// <summary>Kurva Lissajous / spirograf yang terus bermorfosis dengan warna pelangi.</summary>
-    internal class LissajousAnim : Anim
+    public class LissajousAnim : Anim
     {
         public override string Name => "Lissajous";
         public override string Desc => "Kurva harmonik";

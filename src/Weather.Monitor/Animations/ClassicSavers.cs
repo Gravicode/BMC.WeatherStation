@@ -5,7 +5,7 @@ using Weather.Monitor.Core;
 namespace Weather.Monitor.Animations
 {
     /// <summary>Warp bintang 3D klasik dengan garis jejak.</summary>
-    internal class StarfieldAnim : Anim
+    public class StarfieldAnim : Anim
     {
         public override string Name => "Warp Bintang";
         public override string Desc => "Terbang antar bintang";
@@ -52,7 +52,7 @@ namespace Weather.Monitor.Animations
     }
 
     /// <summary>Dua poligon memantul dengan jejak warna (gaya screensaver garis klasik).</summary>
-    internal class PolyTrailsAnim : Anim
+    public class PolyTrailsAnim : Anim
     {
         public override string Name => "Garis Mistis";
         public override string Desc => "Poligon memantul";
@@ -120,7 +120,7 @@ namespace Weather.Monitor.Animations
     }
 
     /// <summary>Pipa-pipa tumbuh berliku memenuhi layar, dengan shading tabung dan sambungan bola.</summary>
-    internal class PipesAnim : Anim
+    public class PipesAnim : Anim
     {
         public override string Name => "Pipa Labirin";
         public override string Desc => "Pipa tumbuh berliku";
@@ -232,7 +232,7 @@ namespace Weather.Monitor.Animations
     }
 
     /// <summary>Labirin: dibangun dengan recursive backtracker (terlihat), lalu diselesaikan BFS.</summary>
-    internal class MazeAnim : Anim
+    public class MazeAnim : Anim
     {
         public override string Name => "Labirin";
         public override string Desc => "Bangun & pecahkan";

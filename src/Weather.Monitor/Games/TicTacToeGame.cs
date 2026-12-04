@@ -5,7 +5,7 @@ using Weather.Monitor.Core;
 namespace Weather.Monitor.Games
 {
     /// <summary>Tic Tac Toe vs CPU (minimax + alpha-beta) atau 2 pemain. Animasi goresan X/O.</summary>
-    internal class TicTacToeGame : GameScreen
+    public class TicTacToeGame : GameScreen
     {
         const int Cell = 66, BX = 40, BY = Top + 18;
         readonly int[] board = new int[9];       // 0 kosong, 1 X (pemain), 2 O

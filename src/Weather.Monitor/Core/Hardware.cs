@@ -15,7 +15,7 @@ namespace Weather.Monitor.Core
     /// touch FT5xx6 (I2C1, IRQ PG9), LED user (PB0), watchdog.
     /// Setiap bagian dibungkus try/catch supaya kegagalan satu perangkat tidak menjatuhkan aplikasi.
     /// </summary>
-    internal static class Hardware
+    public static class Hardware
     {
         public const int Width = 480;
         public const int Height = 272;

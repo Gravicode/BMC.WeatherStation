@@ -14,8 +14,19 @@ All code lives under `src/`, and `src/BMC.WeatherStation.sln` holds all four pro
   - The library version must match the firmware on the device exactly. If you upgrade one, upgrade the other.
   - Packages use `packages.config` and HintPaths into `src/packages/`, so restore them first.
   - Compile check without VS: `"C:/Program Files/Microsoft Visual Studio/2022/Community/Msbuild/Current/Bin/MSBuild.exe" src/Weather.Monitor/Weather.Monitor.csproj -v:m`. This works because the Core package's props supplies the TinyCLR mscorlib.
-  - Deploy from Visual Studio with the TinyCLR extension installed.
-  - The csproj lists every `.cs` file explicitly. Add new files to it.
+  - Deploy from Visual Studio with the TinyCLR extension installed, or from the CLI with `tools/TinyClrDeploy`:
+    - Build it once with `dotnet build tools/TinyClrDeploy -c Release`.
+    - Then run `tools/TinyClrDeploy/bin/Release/net48/tinyclr-deploy.exe src/Weather.Monitor -p SC20260 --monitor 20`.
+    - It generates PEs, deploys over USB, reboots the board, then prints the device's `Debug.WriteLine` output and exception traces.
+    - Use `--monitor-only --monitor 30` to watch a running board.
+  - **TinyCLR caps bytecode at 64 KB per assembly**, so the app is split into class libraries that link sources from `src/Weather.Monitor/`:
+    - `Weather.Monitor.Core`: Config, Core, Services
+    - `Weather.Monitor.Games`
+    - `Weather.Monitor.Animations`
+    - `Weather.Monitor.Pets`
+    - The exe keeps only Program, Screens and resources.
+  - Types used across assemblies must be `public`. Each csproj lists every `.cs` explicitly, so add new files to the matching library csproj as a `<Compile Include="..\Weather.Monitor\X\File.cs"><Link>` item.
+  - If MetadataProcessor reports `Exceeded maximum size of stream 'ByteCode'`, split further.
 - **BMC.WeatherStation**: .NET Micro Framework 4.3 plus the Gadgeteer SDK on a FEZ Raptor, using `Json.NetMF` 1.3.1. It builds only in VS, with the NETMF and GHI Gadgeteer SDKs installed.
 - **UDPServer**: a gateway simulator on net8.0. Run `dotnet run --project src/UDPServer -- <fez-portal-ip> [interval-ms]`. It sends packets in the real gateway format to UDP 8888.
 

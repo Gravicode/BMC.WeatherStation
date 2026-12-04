@@ -5,7 +5,7 @@ using Weather.Monitor.Core;
 namespace Weather.Monitor.Games
 {
     /// <summary>Ular Neon: geser (swipe) atau ketuk sisi layar untuk berbelok. Makin panjang makin cepat.</summary>
-    internal class SnakeGame : GameScreen
+    public class SnakeGame : GameScreen
     {
         const int Cell = 16, GW = 30, GH = 14;
         const int OX = (Gfx.W - GW * Cell) / 2, OY = Top + 4;

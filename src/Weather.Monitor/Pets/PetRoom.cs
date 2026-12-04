@@ -6,7 +6,7 @@ using Weather.Monitor.Services;
 namespace Weather.Monitor.Pets
 {
     /// <summary>Habitat tiap spesies: dinding, jendela (siang/malam), dekorasi khas, lantai.</summary>
-    internal static class PetRoom
+    public static class PetRoom
     {
         static readonly Color Black = Color.FromArgb(0, 0, 0);
 

@@ -12,13 +12,13 @@ using Weather.Monitor.Core;
 
 namespace Weather.Monitor.Services
 {
-    internal enum NetState { Off, Starting, Connecting, Connected, Error }
+    public enum NetState { Off, Starting, Connecting, Connected, Error }
 
     /// <summary>
     /// WiFi ATWINC1500 on-board FEZ Portal (SPI3, CS PA6, IRQ PF10, RST PC3, EN PA8).
     /// Berjalan di thread sendiri, retry otomatis dengan backoff. Tidak pernah melempar ke UI.
     /// </summary>
-    internal static class NetworkService
+    public static class NetworkService
     {
         public static NetState State = NetState.Off;
         public static string Ip = "-";

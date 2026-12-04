@@ -48,6 +48,7 @@ docs/                     Dokumentasi lengkap
 3. Buka `src/BMC.WeatherStation.sln`, lalu **Restore NuGet Packages**.
 4. Atur WiFi di `src/Weather.Monitor/Config.cs`.
 5. Jadikan **Weather.Monitor** startup project, lalu tekan **F5** untuk deploy.
+   Bisa juga dari terminal dengan [`tools/TinyClrDeploy`](tools/TinyClrDeploy/README.md): `tinyclr-deploy src/Weather.Monitor --monitor 20`.
 6. Tanpa stasiun LoRa, kirim data simulasi dengan:
    ```
    dotnet run --project src/UDPServer -- <IP-FEZ-Portal>

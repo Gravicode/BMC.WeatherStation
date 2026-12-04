@@ -10,7 +10,7 @@ namespace Weather.Monitor.Pets
     /// Kejadian acak: koin (ketuk/lewati untuk ambil), bunga, kupu-kupu, genangan, dan bertemu
     /// teman pet lain. Ketuk layar agar pet melompat.
     /// </summary>
-    internal class PetWalkScreen : Screen
+    public class PetWalkScreen : Screen
     {
         const int Top = Ui.HeaderH, GroundY = 236, DurationMs = 32000, PetX = 150;
         const int MaxObj = 8;

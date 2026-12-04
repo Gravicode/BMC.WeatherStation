@@ -5,7 +5,7 @@ using Weather.Monitor.Core;
 namespace Weather.Monitor.Animations
 {
     /// <summary>Plasma demoscene dengan palet berputar (kanvas resolusi rendah di-stretch).</summary>
-    internal class PlasmaAnim : Anim
+    public class PlasmaAnim : Anim
     {
         public override string Name => "Plasma";
         public override string Desc => "Efek demoscene";
@@ -54,7 +54,7 @@ namespace Weather.Monitor.Animations
     }
 
     /// <summary>Api klasik (propagasi panas ke atas) pada kanvas resolusi rendah.</summary>
-    internal class FireAnim : Anim
+    public class FireAnim : Anim
     {
         public override string Name => "Api Unggun";
         public override string Desc => "Simulasi api";
@@ -101,7 +101,7 @@ namespace Weather.Monitor.Animations
     }
 
     /// <summary>Hujan kode digital: kolom karakter jatuh dengan kepala terang.</summary>
-    internal class DigitalRainAnim : Anim
+    public class DigitalRainAnim : Anim
     {
         public override string Name => "Hujan Kode";
         public override string Desc => "Karakter jatuh";
@@ -154,7 +154,7 @@ namespace Weather.Monitor.Animations
     }
 
     /// <summary>Kembang api: roket naik lalu meledak menjadi partikel berwarna dengan gravitasi.</summary>
-    internal class FireworksAnim : Anim
+    public class FireworksAnim : Anim
     {
         public override string Name => "Kembang Api";
         public override string Desc => "Pesta langit malam";
@@ -227,7 +227,7 @@ namespace Weather.Monitor.Animations
     }
 
     /// <summary>Terowongan cincin berputar dengan perspektif.</summary>
-    internal class TunnelAnim : Anim
+    public class TunnelAnim : Anim
     {
         public override string Name => "Terowongan";
         public override string Desc => "Cincin perspektif";

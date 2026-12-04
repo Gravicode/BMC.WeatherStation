@@ -5,7 +5,7 @@ using Weather.Monitor.Core;
 namespace Weather.Monitor.Games
 {
     /// <summary>Reversi 8x8 vs CPU (bobot posisi + mobilitas). Animasi keping membalik.</summary>
-    internal class ReversiGame : GameScreen
+    public class ReversiGame : GameScreen
     {
         const int N = 8, Cell = 29, BX = 14, BY = Top + 4;
         readonly int[] b = new int[N * N];      // 0 kosong, 1 hitam (pemain), 2 putih (CPU)

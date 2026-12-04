@@ -5,7 +5,7 @@ using Weather.Monitor.Services;
 namespace Weather.Monitor.Core
 {
     /// <summary>Tombol sentuh sederhana dengan efek tekan.</summary>
-    internal class UiButton
+    public class UiButton
     {
         public int X, Y, W, H;
         public string Label;
@@ -36,7 +36,7 @@ namespace Weather.Monitor.Core
     }
 
     /// <summary>Kumpulan tombol: urus press/release/klik.</summary>
-    internal class ButtonSet
+    public class ButtonSet
     {
         readonly System.Collections.ArrayList items = new System.Collections.ArrayList();
         UiButton active;
@@ -77,7 +77,7 @@ namespace Weather.Monitor.Core
     }
 
     /// <summary>Elemen UI umum: header, tombol kembali, ikon status.</summary>
-    internal static class Ui
+    public static class Ui
     {
         public const int HeaderH = 32;
 

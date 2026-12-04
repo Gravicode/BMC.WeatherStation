@@ -10,7 +10,7 @@ using Weather.Monitor.Core;
 namespace Weather.Monitor.Services
 {
     /// <summary>Satu pembacaan sensor cuaca (struktur sama dengan SensorData di firmware BMC.WeatherStation).</summary>
-    internal class WeatherReading
+    public class WeatherReading
     {
         public double Temperature = double.NaN;
         public double Humidity = double.NaN;
@@ -27,7 +27,7 @@ namespace Weather.Monitor.Services
     }
 
     /// <summary>Ring buffer riwayat satu metrik.</summary>
-    internal class History
+    public class History
     {
         public readonly double[] Values;
         public int Count;
@@ -70,7 +70,7 @@ namespace Weather.Monitor.Services
     /// men-decode SensorData, menyimpan riwayat. Juga menerima JSON SensorData langsung (untuk tes).
     /// Semua error ditangkap dan dilaporkan lewat <see cref="Status"/>; listener otomatis restart.
     /// </summary>
-    internal static class WeatherService
+    public static class WeatherService
     {
         public const int HistorySize = 90;
 

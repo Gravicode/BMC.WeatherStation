@@ -7,7 +7,7 @@ using Weather.Monitor.Services;
 namespace Weather.Monitor.Pets
 {
     /// <summary>Catatan pet generasi sebelumnya (untuk kenangan / silsilah).</summary>
-    internal class Ancestor
+    public class Ancestor
     {
         public string Name;
         public Species Species;
@@ -21,7 +21,7 @@ namespace Weather.Monitor.Pets
     /// Remaja → Dewasa → Tua → mati → lahir kembali. Waktu tetap berjalan saat layar lain dibuka
     /// (dihitung ulang saat kembali) dan, bila jam sudah sinkron SNTP, juga saat board mati.
     /// </summary>
-    internal static class PetGame
+    public static class PetGame
     {
         public static Pet Current;
         public static readonly int[] Scales = { 1, 10, 60, 300 };
@@ -526,5 +526,5 @@ namespace Weather.Monitor.Pets
         }
     }
 
-    internal enum Mood { Normal, Happy, Sad, Sick, Sleep, Dead }
+    public enum Mood { Normal, Happy, Sad, Sick, Sleep, Dead }
 }

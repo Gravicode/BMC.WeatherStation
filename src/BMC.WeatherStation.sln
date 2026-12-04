@@ -11,12 +11,36 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "UDPServer", "UDPServer\UDPS
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Json.TinyCLR", "Json.TinyCLR\Json.TinyCLR.csproj", "{13481660-7E5F-4863-9DA7-AEDC05D0D687}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Weather.Monitor.Core", "Weather.Monitor.Core\Weather.Monitor.Core.csproj", "{6E3A1B52-1C2D-4F7E-9A11-2B7C3D4E5F01}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Weather.Monitor.Games", "Weather.Monitor.Games\Weather.Monitor.Games.csproj", "{6E3A1B52-1C2D-4F7E-9A11-2B7C3D4E5F02}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Weather.Monitor.Animations", "Weather.Monitor.Animations\Weather.Monitor.Animations.csproj", "{6E3A1B52-1C2D-4F7E-9A11-2B7C3D4E5F03}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Weather.Monitor.Pets", "Weather.Monitor.Pets\Weather.Monitor.Pets.csproj", "{6E3A1B52-1C2D-4F7E-9A11-2B7C3D4E5F04}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{6E3A1B52-1C2D-4F7E-9A11-2B7C3D4E5F01}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6E3A1B52-1C2D-4F7E-9A11-2B7C3D4E5F01}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6E3A1B52-1C2D-4F7E-9A11-2B7C3D4E5F01}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6E3A1B52-1C2D-4F7E-9A11-2B7C3D4E5F01}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6E3A1B52-1C2D-4F7E-9A11-2B7C3D4E5F02}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6E3A1B52-1C2D-4F7E-9A11-2B7C3D4E5F02}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6E3A1B52-1C2D-4F7E-9A11-2B7C3D4E5F02}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6E3A1B52-1C2D-4F7E-9A11-2B7C3D4E5F02}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6E3A1B52-1C2D-4F7E-9A11-2B7C3D4E5F03}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6E3A1B52-1C2D-4F7E-9A11-2B7C3D4E5F03}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6E3A1B52-1C2D-4F7E-9A11-2B7C3D4E5F03}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6E3A1B52-1C2D-4F7E-9A11-2B7C3D4E5F03}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6E3A1B52-1C2D-4F7E-9A11-2B7C3D4E5F04}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6E3A1B52-1C2D-4F7E-9A11-2B7C3D4E5F04}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6E3A1B52-1C2D-4F7E-9A11-2B7C3D4E5F04}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6E3A1B52-1C2D-4F7E-9A11-2B7C3D4E5F04}.Release|Any CPU.Build.0 = Release|Any CPU
 		{50B54F40-217A-4235-B5B6-96C38607044C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{50B54F40-217A-4235-B5B6-96C38607044C}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{50B54F40-217A-4235-B5B6-96C38607044C}.Debug|Any CPU.Deploy.0 = Debug|Any CPU

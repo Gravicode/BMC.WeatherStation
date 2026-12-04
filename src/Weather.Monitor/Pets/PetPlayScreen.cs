@@ -8,7 +8,7 @@ namespace Weather.Monitor.Pets
     /// Bermain: "Hujan Camilan". Geser jari untuk menggerakkan pet, tangkap bintang & camilan,
     /// hindari awan petir. 30 detik; skor menambah kebahagiaan dan koin.
     /// </summary>
-    internal class PetPlayScreen : Screen
+    public class PetPlayScreen : Screen
     {
         const int Top = Ui.HeaderH, GroundY = 258, DurationMs = 30000;
         const int MaxItems = 14;

@@ -4,7 +4,7 @@ using Weather.Monitor.Core;
 
 namespace Weather.Monitor.Pets
 {
-    internal static partial class PetArt
+    public static partial class PetArt
     {
         // ------------------------------------------------------------ SUPER HERO (2D jubah)
 

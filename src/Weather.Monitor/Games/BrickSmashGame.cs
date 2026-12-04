@@ -5,7 +5,7 @@ using Weather.Monitor.Core;
 namespace Weather.Monitor.Games
 {
     /// <summary>Brick Smash: geser paddle dengan jari, pecahkan semua bata. Level makin cepat.</summary>
-    internal class BrickSmashGame : GameScreen
+    public class BrickSmashGame : GameScreen
     {
         const int BCols = 10, BRows = 5, BW = 44, BH = 14, BGap = 3;
         const int BX0 = (Gfx.W - (BCols * BW + (BCols - 1) * BGap)) / 2, BY0 = Top + 22;

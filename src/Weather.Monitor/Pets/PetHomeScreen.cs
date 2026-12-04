@@ -8,7 +8,7 @@ namespace Weather.Monitor.Pets
     /// Rumah pet: kamar + pet yang hidup, bar kebutuhan, 8 aksi (makan, minum, mandi, tidur, main,
     /// jalan-jalan, obat, info). Usap pet untuk membuatnya senang; ketuk kotoran untuk membersihkan.
     /// </summary>
-    internal class PetHomeScreen : Screen
+    public class PetHomeScreen : Screen
     {
         const int StatY = Ui.HeaderH + 2, RoomTop = 54, FloorY = 194, RoomBottom = 226, BarY = 226, Gy = 214;
         const int BtnW = 60;

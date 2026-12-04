@@ -8,7 +8,7 @@ namespace Weather.Monitor.Core
     /// Buzzer on-board FEZ Portal (PB1, PWM Controller3). Non-blocking: nada dihentikan
     /// oleh <see cref="Update"/> yang dipanggil dari loop utama.
     /// </summary>
-    internal static class Sound
+    public static class Sound
     {
         public static bool Enabled = true;
         public static bool Available;

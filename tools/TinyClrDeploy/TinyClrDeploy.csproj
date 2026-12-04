@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Mini CLI deployer untuk TinyCLR OS 3: generate PE lalu deploy ke board via USB, tanpa Visual Studio.
+    Butuh TinyCLR Config (https://www.ghielectronics.com/docs/tinyclr/downloads) terpasang, karena tool ini
+    memakai GHIElectronics.TinyCLR.Debugger.dll + MetadataProcessor.exe dari folder instalasinya.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>12</LangVersion>
+    <Nullable>disable</Nullable>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <AssemblyName>tinyclr-deploy</AssemblyName>
+    <RootNamespace>TinyClrDeploy</RootNamespace>
+    <TinyClrConfigDir Condition="'$(TinyClrConfigDir)' == ''">$(LOCALAPPDATA)\GHI Electronics\TinyCLR Config</TinyClrConfigDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="System.Reflection.Metadata" Version="8.0.0" />
+    <Reference Include="GHIElectronics.TinyCLR.Debugger">
+      <HintPath>$(TinyClrConfigDir)\GHIElectronics.TinyCLR.Debugger.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+</Project>

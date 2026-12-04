@@ -5,7 +5,7 @@ using Weather.Monitor.Core;
 namespace Weather.Monitor.Games
 {
     /// <summary>Memory Match: 6x3 kartu (9 pasang simbol). Kartu membalik dengan animasi.</summary>
-    internal class MemoryMatchGame : GameScreen
+    public class MemoryMatchGame : GameScreen
     {
         const int Cols = 6, Rows = 3, CW = 64, CH = 68, GX = 10, BY = Top + 12;
         static readonly int BX = (Gfx.W - (Cols * CW + (Cols - 1) * GX)) / 2;

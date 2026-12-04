@@ -8,7 +8,7 @@ namespace Weather.Monitor.Games
     /// Basis game: header (kembali, judul, skor), area main di bawah header,
     /// overlay game-over dengan tombol main lagi / keluar, dan pause otomatis saat masuk.
     /// </summary>
-    internal abstract class GameScreen : Screen
+    public abstract class GameScreen : Screen
     {
         protected const int Top = Ui.HeaderH;
         protected const int AreaH = Gfx.H - Ui.HeaderH;

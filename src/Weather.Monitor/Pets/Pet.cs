@@ -7,7 +7,7 @@ namespace Weather.Monitor.Pets
     /// Status satu pet. Semua kebutuhan bernilai 0..100 (100 = terpenuhi).
     /// Umur dihitung dalam "detik pet" (detik nyata x skala waktu).
     /// </summary>
-    internal class Pet
+    public class Pet
     {
         // durasi tiap tahap (detik pet) pada skala 1x
         public const double EggEnd = 60;                 // 1 menit

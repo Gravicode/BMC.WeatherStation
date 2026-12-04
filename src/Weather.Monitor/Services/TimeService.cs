@@ -12,7 +12,7 @@ namespace Weather.Monitor.Services
     /// Sinkron jam via SNTP setelah WiFi tersambung. Jika gagal, jam ditampilkan "--:--"
     /// (tidak ada error). Diulang tiap 6 jam.
     /// </summary>
-    internal static class TimeService
+    public static class TimeService
     {
         public static bool Synced;
         public static string Server = "-";

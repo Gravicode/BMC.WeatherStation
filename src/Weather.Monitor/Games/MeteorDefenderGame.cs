@@ -5,7 +5,7 @@ using Weather.Monitor.Core;
 namespace Weather.Monitor.Games
 {
     /// <summary>Meteor Defender: geser pesawat, tembak otomatis. Meteor besar pecah jadi kecil.</summary>
-    internal class MeteorDefenderGame : GameScreen
+    public class MeteorDefenderGame : GameScreen
     {
         const int MaxM = 24, MaxB = 24;
         readonly double[] mx = new double[MaxM], my = new double[MaxM], mvx = new double[MaxM], mvy = new double[MaxM];

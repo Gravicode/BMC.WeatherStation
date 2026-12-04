@@ -5,10 +5,10 @@ using System.Threading;
 
 namespace Weather.Monitor.Core
 {
-    internal enum SwipeDir { Left, Right, Up, Down }
+    public enum SwipeDir { Left, Right, Up, Down }
 
     /// <summary>Basis semua layar. Semua callback dipanggil dari thread UI (loop utama).</summary>
-    internal abstract class Screen
+    public abstract class Screen
     {
         /// <summary>true = digambar ulang tiap frame. false = hanya saat <see cref="Invalidate"/>.</summary>
         public virtual bool Animated => true;
@@ -41,7 +41,7 @@ namespace Weather.Monitor.Core
     /// Loop aplikasi: antrian event sentuh (thread-safe), navigasi layar, toast notifikasi,
     /// penanganan exception per frame (fault tolerant), watchdog dan buzzer.
     /// </summary>
-    internal static class App
+    public static class App
     {
         const int FrameMs = 33;
 

@@ -12,7 +12,7 @@ namespace Weather.Monitor.Pets
     /// Simpan/muat pet ke kartu microSD (file \pet\pet.txt). Tanpa kartu: tetap jalan di memori,
     /// status dilaporkan lewat <see cref="Status"/> (bukan error).
     /// </summary>
-    internal static class PetStorage
+    public static class PetStorage
     {
         public static bool Available;
         public static string Status = "Belum dicek";
@@ -20,6 +20,7 @@ namespace Weather.Monitor.Pets
         static IDriveProvider drive;
         static string dir, file, backup;
         static long nextRetry;
+        static bool mounted;
 
         static bool EnsureMounted()
         {
@@ -30,6 +31,8 @@ namespace Weather.Monitor.Pets
             {
                 if (sd == null) sd = StorageController.FromName(FEZPortal.StorageController.SdCard);
                 drive = FileSystem.Mount(sd.Hdc);
+                if (drive == null) return NoCard();
+                mounted = true;
                 dir = drive.Name + "pet";
                 file = dir + "\\pet.txt";
                 backup = dir + "\\pet.bak";
@@ -40,12 +43,24 @@ namespace Weather.Monitor.Pets
             }
             catch (Exception ex)
             {
-                Available = false;
-                Status = "Tidak ada microSD (progres tidak tersimpan)";
                 Debug.WriteLine("SD mount gagal: " + ex.Message);
-                try { if (sd != null) FileSystem.Unmount(sd.Hdc); } catch { }
-                return false;
+                return NoCard();
             }
+        }
+
+        static bool NoCard()
+        {
+            Available = false;
+            Status = "Tidak ada microSD (progres tidak tersimpan)";
+            Unmount();
+            return false;
+        }
+
+        static void Unmount()
+        {
+            if (!mounted) return;
+            mounted = false;
+            try { FileSystem.Unmount(sd.Hdc); } catch { }
         }
 
         public static string Load()
@@ -84,7 +99,7 @@ namespace Weather.Monitor.Pets
             {
                 Status = "Gagal menyimpan: " + ex.Message;
                 Available = false; // mungkin kartu dicabut: mount ulang nanti
-                try { FileSystem.Unmount(sd.Hdc); } catch { }
+                Unmount();
                 return false;
             }
         }

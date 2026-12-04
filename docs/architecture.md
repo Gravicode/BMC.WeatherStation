@@ -42,6 +42,21 @@ Weather.Monitor/
 └── Animations/       Anim + PixelCanvas (basis) + 12 animasi
 ```
 
+### Pembagian assembly
+
+TinyCLR membatasi bytecode per assembly maksimal 64 KB, jadi aplikasi dipecah menjadi beberapa assembly:
+
+```mermaid
+flowchart LR
+    exe["Weather.Monitor (exe): Program, Screens"] --> core["Weather.Monitor.Core: Config, Core, Services"]
+    exe --> games["Weather.Monitor.Games"] --> core
+    exe --> anims["Weather.Monitor.Animations"] --> core
+    exe --> pets["Weather.Monitor.Pets"] --> core
+    core --> json["Json.TinyCLR"]
+```
+
+Sumber `.cs` tetap berada di `src/Weather.Monitor/<folder>`; proyek library me-link file-file tersebut. Namespace tidak berubah.
+
 ### Virtual Pet (`Pets/`)
 
 | File | Isi |

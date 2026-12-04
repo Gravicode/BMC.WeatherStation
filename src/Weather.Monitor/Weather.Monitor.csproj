@@ -36,39 +36,6 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="Animations\Anim.cs" />
-    <Compile Include="Animations\ClassicSavers.cs" />
-    <Compile Include="Animations\DemoEffects.cs" />
-    <Compile Include="Animations\Visualizers.cs" />
-    <Compile Include="Config.cs" />
-    <Compile Include="Core\Gfx.cs" />
-    <Compile Include="Core\Hardware.cs" />
-    <Compile Include="Core\Mathx.cs" />
-    <Compile Include="Core\Screen.cs" />
-    <Compile Include="Core\Sound.cs" />
-    <Compile Include="Core\Ui.cs" />
-    <Compile Include="Games\BrickSmashGame.cs" />
-    <Compile Include="Games\FourInRowGame.cs" />
-    <Compile Include="Games\GameScreen.cs" />
-    <Compile Include="Games\MemoryMatchGame.cs" />
-    <Compile Include="Games\MeteorDefenderGame.cs" />
-    <Compile Include="Games\ReversiGame.cs" />
-    <Compile Include="Games\SkyHopperGame.cs" />
-    <Compile Include="Games\SnakeGame.cs" />
-    <Compile Include="Games\TicTacToeGame.cs" />
-    <Compile Include="Pets\Pet.cs" />
-    <Compile Include="Pets\PetSpecies.cs" />
-    <Compile Include="Pets\PetStorage.cs" />
-    <Compile Include="Pets\PetGame.cs" />
-    <Compile Include="Pets\PetView.cs" />
-    <Compile Include="Pets\PetArt.cs" />
-    <Compile Include="Pets\PetArt2.cs" />
-    <Compile Include="Pets\PetRoom.cs" />
-    <Compile Include="Pets\PetHomeScreen.cs" />
-    <Compile Include="Pets\PetSelectScreen.cs" />
-    <Compile Include="Pets\PetPlayScreen.cs" />
-    <Compile Include="Pets\PetWalkScreen.cs" />
-    <Compile Include="Pets\PetMemorialScreen.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Properties\Resources.Designer.cs">
@@ -82,9 +49,6 @@
     <Compile Include="Screens\MainMenuScreen.cs" />
     <Compile Include="Screens\SplashScreen.cs" />
     <Compile Include="Screens\WeatherScreen.cs" />
-    <Compile Include="Services\NetworkService.cs" />
-    <Compile Include="Services\TimeService.cs" />
-    <Compile Include="Services\WeatherService.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
@@ -97,6 +61,22 @@
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\Weather.Monitor.Core\Weather.Monitor.Core.csproj">
+      <Project>{6E3A1B52-1C2D-4F7E-9A11-2B7C3D4E5F01}</Project>
+      <Name>Weather.Monitor.Core</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Weather.Monitor.Games\Weather.Monitor.Games.csproj">
+      <Project>{6E3A1B52-1C2D-4F7E-9A11-2B7C3D4E5F02}</Project>
+      <Name>Weather.Monitor.Games</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Weather.Monitor.Animations\Weather.Monitor.Animations.csproj">
+      <Project>{6E3A1B52-1C2D-4F7E-9A11-2B7C3D4E5F03}</Project>
+      <Name>Weather.Monitor.Animations</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Weather.Monitor.Pets\Weather.Monitor.Pets.csproj">
+      <Project>{6E3A1B52-1C2D-4F7E-9A11-2B7C3D4E5F04}</Project>
+      <Name>Weather.Monitor.Pets</Name>
+    </ProjectReference>
     <ProjectReference Include="..\Json.TinyCLR\Json.TinyCLR.csproj">
       <Project>{13481660-7E5F-4863-9DA7-AEDC05D0D687}</Project>
       <Name>Json.TinyCLR</Name>

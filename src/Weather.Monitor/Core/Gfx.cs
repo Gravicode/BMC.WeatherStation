@@ -5,7 +5,7 @@ using System.Drawing;
 namespace Weather.Monitor.Core
 {
     /// <summary>Palet warna tema aplikasi.</summary>
-    internal static class Theme
+    public static class Theme
     {
         public static readonly Color Bg = Color.FromArgb(10, 14, 28);
         public static readonly Color BgTop = Color.FromArgb(18, 28, 60);
@@ -32,7 +32,7 @@ namespace Weather.Monitor.Core
     /// Pembungkus <see cref="Graphics"/> dengan brush/pen yang dipakai ulang (hemat GC),
     /// bentuk tambahan (rounded rect, segitiga, arc, gradien) dan teks besar (bitmap di-scale).
     /// </summary>
-    internal static class Gfx
+    public static class Gfx
     {
         public static Graphics G;
         public static Font Font;

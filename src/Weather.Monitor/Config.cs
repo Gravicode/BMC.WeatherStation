@@ -3,7 +3,7 @@ namespace Weather.Monitor
     /// <summary>
     /// Konfigurasi aplikasi. Ubah nilai di sini sebelum deploy.
     /// </summary>
-    internal static class Config
+    public static class Config
     {
         // ---- WiFi (ATWINC1500 on-board FEZ Portal) ----
         public const string WifiSsid = "WholeOffice_1";

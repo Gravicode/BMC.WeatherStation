@@ -4,10 +4,10 @@ using Weather.Monitor.Core;
 
 namespace Weather.Monitor.Pets
 {
-    internal enum PetAct { None, Eat, Snack, Drink, Happy, Refuse, Medicine, Quirk, Stroke, Hatch }
+    public enum PetAct { None, Eat, Snack, Drink, Happy, Refuse, Medicine, Quirk, Stroke, Hatch }
 
     /// <summary>Jenis partikel efek.</summary>
-    internal static class Fx
+    public static class Fx
     {
         public const int Heart = 0, Z = 1, Note = 2, Bubble = 3, Sparkle = 4, Crumb = 5, Fire = 6, Drop = 7, Smoke = 8, Coin = 9;
     }
@@ -16,7 +16,7 @@ namespace Weather.Monitor.Pets
     /// Tampilan hidup seekor pet: posisi, jalan-jalan sendiri, kedip, napas, ekspresi sesuai mood,
     /// animasi aksi (makan, minum, senang, menolak, obat), quirk khas tiap spesies, dan partikel.
     /// </summary>
-    internal class PetView
+    public class PetView
     {
         public double X = 240;
         public int Gy = 200;
@@ -447,7 +447,7 @@ namespace Weather.Monitor.Pets
     }
 
     /// <summary>Gambar item: makanan (khas spesies), camilan, minuman, obat.</summary>
-    internal static class Items
+    public static class Items
     {
         public static void Draw(int which, Species s, int x, int y, int r, long t)
         {

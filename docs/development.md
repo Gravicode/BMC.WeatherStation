@@ -68,7 +68,19 @@ internal class MyScreen : Screen
 
 ## Menambah file ke project
 
-`Weather.Monitor.csproj` adalah project format lama yang mendaftar setiap `.cs` secara eksplisit. File baru harus ditambahkan ke project. Visual Studio melakukannya otomatis kalau file dibuat lewat **Add > Class**.
+Aplikasi dipecah menjadi beberapa assembly karena **TinyCLR membatasi bytecode per assembly maksimal 64 KB**. Semua sumber tetap berada di folder `src/Weather.Monitor/`; proyek library hanya me-link file-filenya.
+
+| Proyek | Isi (folder sumber) |
+|---|---|
+| `Weather.Monitor` (exe) | `Program.cs`, `Screens/`, `Properties/` |
+| `Weather.Monitor.Core` | `Config.cs`, `Core/`, `Services/` |
+| `Weather.Monitor.Games` | `Games/` |
+| `Weather.Monitor.Animations` | `Animations/` |
+| `Weather.Monitor.Pets` | `Pets/` |
+
+- Semua proyek memakai format lama yang mendaftar setiap `.cs` secara eksplisit. File baru di `Games/` ditambahkan ke `Weather.Monitor.Games.csproj` (sebagai link), dan seterusnya.
+- Tipe yang dipakai lintas assembly harus `public`.
+- Kalau sebuah assembly mendekati 64 KB (cek ukuran `.pe` dengan `tinyclr-deploy --pe-only`), pecah lagi.
 
 ## Batasan TinyCLR yang perlu diingat
 
@@ -81,6 +93,7 @@ internal class MyScreen : Screen
 | GC | GC menghentikan UI sesaat. Hindari alokasi per frame: pakai ulang array, jangan `new` di `Draw`. |
 | Timing | Pakai `Hardware.Millis`, bukan `DateTime`, karena jam bisa berubah saat SNTP. |
 | Versi | Firmware dan NuGet harus sama persis (saat ini 3.0.1.6000). |
+| Ukuran assembly | Maksimal 64 KB bytecode per assembly. Error `Exceeded maximum size of stream 'ByteCode'` berarti assembly perlu dipecah. |
 | Yang didukung | Generics (`List<T>`), lambda, `Action/Func`, pattern matching, C# 12. |
 
 ## Troubleshooting
@@ -93,7 +106,8 @@ internal class MyScreen : Screen
 | "Menunggu data LoRa" padahal WiFi OK | Pastikan gateway atau simulator mengirim ke IP board dan port 8888, dalam satu subnet. Uji dengan `UDPServer`. |
 | Jumlah error di Info naik | Paket UDP tidak sesuai format. Lihat [lora-protocol.md](lora-protocol.md). |
 | Jam `--:--` | SNTP belum berhasil (tidak ada akses internet atau DNS). Tidak mengganggu fungsi lain. |
-| Toast "Terjadi error" lalu kembali ke menu | Exception di sebuah layar. Lihat jendela **Output** di Visual Studio (`Debug.WriteLine`). |
+| Toast "Terjadi error" lalu kembali ke menu | Exception di sebuah layar. Lihat jendela **Output** di Visual Studio (`Debug.WriteLine`), atau jalankan `tinyclr-deploy --monitor-only --monitor 30`. |
+| Virtual Pet: "Tidak ada microSD" | Masukkan kartu microSD (FAT32). Tanpa kartu, pet tetap bisa dimainkan tapi progres tidak tersimpan. |
 | Animasi patah-patah | Turunkan beban per frame (lebih sedikit objek atau resolusi `PixelCanvas`), cek **Info > Board > FPS UI**. |
 
 ## Cek compile cepat dari terminal

@@ -5,7 +5,7 @@ using Weather.Monitor.Core;
 namespace Weather.Monitor.Games
 {
     /// <summary>Empat Sejajar (7x6). Keping jatuh dengan gravitasi + pantulan. CPU heuristik 2-ply.</summary>
-    internal class FourInRowGame : GameScreen
+    public class FourInRowGame : GameScreen
     {
         const int Cols = 7, Rows = 6, Cell = 32;
         const int BX = 16, BY = Top + 34;

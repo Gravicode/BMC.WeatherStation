@@ -5,7 +5,7 @@ using Weather.Monitor.Core;
 namespace Weather.Monitor.Animations
 {
     /// <summary>Basis animasi / screensaver. Render menggambar layar penuh 480x272.</summary>
-    internal abstract class Anim
+    public abstract class Anim
     {
         public abstract string Name { get; }
         public abstract string Desc { get; }
@@ -25,7 +25,7 @@ namespace Weather.Monitor.Animations
     /// Kanvas piksel resolusi rendah: diisi via indeks palet lalu di-stretch ke layar penuh.
     /// Dipakai efek per-piksel (plasma, api) supaya tetap lancar di MCU.
     /// </summary>
-    internal class PixelCanvas
+    public class PixelCanvas
     {
         public readonly int W, H;
         public readonly Color[] Palette = new Color[256];

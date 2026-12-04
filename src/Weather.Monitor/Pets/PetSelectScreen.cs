@@ -9,7 +9,7 @@ namespace Weather.Monitor.Pets
     /// Pilih pet: carousel 10 spesies (geser kiri/kanan atau tombol panah), pratinjau hidup
     /// (ketuk untuk melihat tiap tahap hidup), pilih nama, lalu adopsi telur.
     /// </summary>
-    internal class PetSelectScreen : Screen
+    public class PetSelectScreen : Screen
     {
         const int PX = 8, PY = 40, PW = 224, PH = 186;
         readonly bool reborn;

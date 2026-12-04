@@ -8,7 +8,7 @@ namespace Weather.Monitor.Pets
     /// Kenangan saat pet mati: langit malam, nisan, roh pet melayang. Pilihan: lahir kembali
     /// sebagai spesies yang sama (generasi berikutnya) atau memilih wujud baru.
     /// </summary>
-    internal class PetMemorialScreen : Screen
+    public class PetMemorialScreen : Screen
     {
         readonly PetView spirit = new PetView { Wander = false, Spirit = true, X = 340, Gy = 200, BaseScale = 0.8 };
         readonly ButtonSet buttons = new ButtonSet();

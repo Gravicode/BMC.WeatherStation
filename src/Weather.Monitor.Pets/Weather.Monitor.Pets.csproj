@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\GHIElectronics.TinyCLR.Core.3.0.1.6000\build\net48\GHIElectronics.TinyCLR.Core.props" Condition="Exists('..\packages\GHIElectronics.TinyCLR.Core.3.0.1.6000\build\net48\GHIElectronics.TinyCLR.Core.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <!--
+    Library TinyCLR. Sumber .cs tetap berada di folder Weather.Monitor (di-link), proyek ini hanya ada
+    karena TinyCLR membatasi bytecode per assembly maksimal 64 KB.
+  -->
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{6E3A1B52-1C2D-4F7E-9A11-2B7C3D4E5F04}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <RootNamespace>Weather.Monitor</RootNamespace>
+    <AssemblyName>Weather.Monitor.Pets</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{A1948822-69DD-4150-919B-F3F42EFB71CC};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <LangVersion>12</LangVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\Weather.Monitor\Pets\Pet.cs">
+      <Link>Pets\Pet.cs</Link>
+    </Compile>
+    <Compile Include="..\Weather.Monitor\Pets\PetArt.cs">
+      <Link>Pets\PetArt.cs</Link>
+    </Compile>
+    <Compile Include="..\Weather.Monitor\Pets\PetArt2.cs">
+      <Link>Pets\PetArt2.cs</Link>
+    </Compile>
+    <Compile Include="..\Weather.Monitor\Pets\PetGame.cs">
+      <Link>Pets\PetGame.cs</Link>
+    </Compile>
+    <Compile Include="..\Weather.Monitor\Pets\PetHomeScreen.cs">
+      <Link>Pets\PetHomeScreen.cs</Link>
+    </Compile>
+    <Compile Include="..\Weather.Monitor\Pets\PetMemorialScreen.cs">
+      <Link>Pets\PetMemorialScreen.cs</Link>
+    </Compile>
+    <Compile Include="..\Weather.Monitor\Pets\PetPlayScreen.cs">
+      <Link>Pets\PetPlayScreen.cs</Link>
+    </Compile>
+    <Compile Include="..\Weather.Monitor\Pets\PetRoom.cs">
+      <Link>Pets\PetRoom.cs</Link>
+    </Compile>
+    <Compile Include="..\Weather.Monitor\Pets\PetSelectScreen.cs">
+      <Link>Pets\PetSelectScreen.cs</Link>
+    </Compile>
+    <Compile Include="..\Weather.Monitor\Pets\PetSpecies.cs">
+      <Link>Pets\PetSpecies.cs</Link>
+    </Compile>
+    <Compile Include="..\Weather.Monitor\Pets\PetStorage.cs">
+      <Link>Pets\PetStorage.cs</Link>
+    </Compile>
+    <Compile Include="..\Weather.Monitor\Pets\PetView.cs">
+      <Link>Pets\PetView.cs</Link>
+    </Compile>
+    <Compile Include="..\Weather.Monitor\Pets\PetWalkScreen.cs">
+      <Link>Pets\PetWalkScreen.cs</Link>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Weather.Monitor.Core\Weather.Monitor.Core.csproj">
+      <Project>{6E3A1B52-1C2D-4F7E-9A11-2B7C3D4E5F01}</Project>
+      <Name>Weather.Monitor.Core</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="GHIElectronics.TinyCLR.Drawing">
+      <HintPath>..\packages\GHIElectronics.TinyCLR.Drawing.3.0.1.6000\lib\net48\GHIElectronics.TinyCLR.Drawing.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="GHIElectronics.TinyCLR.Devices.Storage">
+      <HintPath>..\packages\GHIElectronics.TinyCLR.Devices.Storage.3.0.1.6000\lib\net48\GHIElectronics.TinyCLR.Devices.Storage.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="GHIElectronics.TinyCLR.IO">
+      <HintPath>..\packages\GHIElectronics.TinyCLR.IO.3.0.1.6000\lib\net48\GHIElectronics.TinyCLR.IO.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="GHIElectronics.TinyCLR.Pins">
+      <HintPath>..\packages\GHIElectronics.TinyCLR.Pins.3.0.1.6000\lib\net48\GHIElectronics.TinyCLR.Pins.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\GHIElectronics.TinyCLR.Core.3.0.1.6000\build\net48\GHIElectronics.TinyCLR.Core.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\GHIElectronics.TinyCLR.Core.3.0.1.6000\build\net48\GHIElectronics.TinyCLR.Core.props'))" />
+  </Target>
+</Project>

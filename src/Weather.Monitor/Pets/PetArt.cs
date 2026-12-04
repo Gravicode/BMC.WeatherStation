@@ -4,11 +4,11 @@ using Weather.Monitor.Core;
 
 namespace Weather.Monitor.Pets
 {
-    internal enum EyeState { Open, Wide, Happy, Closed, Sad, Dead, Dizzy }
-    internal enum MouthState { Smile, Grin, O, Frown, Chew, Flat, Cat }
+    public enum EyeState { Open, Wide, Happy, Closed, Sad, Dead, Dizzy }
+    public enum MouthState { Smile, Grin, O, Frown, Chew, Flat, Cat }
 
     /// <summary>Parameter satu frame gambar pet (dipakai ulang, tanpa alokasi).</summary>
-    internal class PetPose
+    public class PetPose
     {
         public int Cx, Gy, Lift;          // pusat bawah (tanah) & ketinggian melayang (px)
         public double S = 1, Sq = 1;      // skala & squash vertikal
@@ -32,7 +32,7 @@ namespace Weather.Monitor.Pets
     /// Gambar semua spesies dengan primitif Gfx. Koordinat "unit": u ke depan (mengikuti arah hadap),
     /// v ke atas dari tanah; 1 unit = 1 px pada skala dewasa.
     /// </summary>
-    internal static partial class PetArt
+    public static partial class PetArt
     {
         public static readonly PetPose P = new PetPose();
         static readonly Color Ink = Color.FromArgb(30, 22, 40);

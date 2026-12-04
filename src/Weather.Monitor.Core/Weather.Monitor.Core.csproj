@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\GHIElectronics.TinyCLR.Core.3.0.1.6000\build\net48\GHIElectronics.TinyCLR.Core.props" Condition="Exists('..\packages\GHIElectronics.TinyCLR.Core.3.0.1.6000\build\net48\GHIElectronics.TinyCLR.Core.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <!--
+    Library TinyCLR. Sumber .cs tetap berada di folder Weather.Monitor (di-link), proyek ini hanya ada
+    karena TinyCLR membatasi bytecode per assembly maksimal 64 KB.
+  -->
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{6E3A1B52-1C2D-4F7E-9A11-2B7C3D4E5F01}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <RootNamespace>Weather.Monitor</RootNamespace>
+    <AssemblyName>Weather.Monitor.Core</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{A1948822-69DD-4150-919B-F3F42EFB71CC};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <LangVersion>12</LangVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\Weather.Monitor\Config.cs">
+      <Link>Config.cs</Link>
+    </Compile>
+    <Compile Include="..\Weather.Monitor\Core\Gfx.cs">
+      <Link>Core\Gfx.cs</Link>
+    </Compile>
+    <Compile Include="..\Weather.Monitor\Core\Hardware.cs">
+      <Link>Core\Hardware.cs</Link>
+    </Compile>
+    <Compile Include="..\Weather.Monitor\Core\Mathx.cs">
+      <Link>Core\Mathx.cs</Link>
+    </Compile>
+    <Compile Include="..\Weather.Monitor\Core\Screen.cs">
+      <Link>Core\Screen.cs</Link>
+    </Compile>
+    <Compile Include="..\Weather.Monitor\Core\Sound.cs">
+      <Link>Core\Sound.cs</Link>
+    </Compile>
+    <Compile Include="..\Weather.Monitor\Core\Ui.cs">
+      <Link>Core\Ui.cs</Link>
+    </Compile>
+    <Compile Include="..\Weather.Monitor\Services\NetworkService.cs">
+      <Link>Services\NetworkService.cs</Link>
+    </Compile>
+    <Compile Include="..\Weather.Monitor\Services\TimeService.cs">
+      <Link>Services\TimeService.cs</Link>
+    </Compile>
+    <Compile Include="..\Weather.Monitor\Services\WeatherService.cs">
+      <Link>Services\WeatherService.cs</Link>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Json.TinyCLR\Json.TinyCLR.csproj">
+      <Project>{13481660-7E5F-4863-9DA7-AEDC05D0D687}</Project>
+      <Name>Json.TinyCLR</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="GHIElectronics.TinyCLR.Devices.Display">
+      <HintPath>..\packages\GHIElectronics.TinyCLR.Devices.Display.3.0.1.6000\lib\net48\GHIElectronics.TinyCLR.Devices.Display.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="GHIElectronics.TinyCLR.Devices.Gpio">
+      <HintPath>..\packages\GHIElectronics.TinyCLR.Devices.Gpio.3.0.1.6000\lib\net48\GHIElectronics.TinyCLR.Devices.Gpio.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="GHIElectronics.TinyCLR.Devices.I2c">
+      <HintPath>..\packages\GHIElectronics.TinyCLR.Devices.I2c.3.0.1.6000\lib\net48\GHIElectronics.TinyCLR.Devices.I2c.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="GHIElectronics.TinyCLR.Devices.Network">
+      <HintPath>..\packages\GHIElectronics.TinyCLR.Devices.Network.3.0.1.6000\lib\net48\GHIElectronics.TinyCLR.Devices.Network.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="GHIElectronics.TinyCLR.Devices.Pwm">
+      <HintPath>..\packages\GHIElectronics.TinyCLR.Devices.Pwm.3.0.1.6000\lib\net48\GHIElectronics.TinyCLR.Devices.Pwm.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="GHIElectronics.TinyCLR.Devices.Spi">
+      <HintPath>..\packages\GHIElectronics.TinyCLR.Devices.Spi.3.0.1.6000\lib\net48\GHIElectronics.TinyCLR.Devices.Spi.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="GHIElectronics.TinyCLR.Devices.Watchdog">
+      <HintPath>..\packages\GHIElectronics.TinyCLR.Devices.Watchdog.3.0.1.6000\lib\net48\GHIElectronics.TinyCLR.Devices.Watchdog.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="GHIElectronics.TinyCLR.Drawing">
+      <HintPath>..\packages\GHIElectronics.TinyCLR.Drawing.3.0.1.6000\lib\net48\GHIElectronics.TinyCLR.Drawing.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="GHIElectronics.TinyCLR.Drivers.FocalTech.FT5xx6">
+      <HintPath>..\packages\GHIElectronics.TinyCLR.Drivers.FocalTech.FT5xx6.3.0.1.6000\lib\net48\GHIElectronics.TinyCLR.Drivers.FocalTech.FT5xx6.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="GHIElectronics.TinyCLR.Native">
+      <HintPath>..\packages\GHIElectronics.TinyCLR.Native.3.0.1.6000\lib\net48\GHIElectronics.TinyCLR.Native.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="GHIElectronics.TinyCLR.Networking">
+      <HintPath>..\packages\GHIElectronics.TinyCLR.Networking.3.0.1.6000\lib\net48\GHIElectronics.TinyCLR.Networking.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="GHIElectronics.TinyCLR.Pins">
+      <HintPath>..\packages\GHIElectronics.TinyCLR.Pins.3.0.1.6000\lib\net48\GHIElectronics.TinyCLR.Pins.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\GHIElectronics.TinyCLR.Core.3.0.1.6000\build\net48\GHIElectronics.TinyCLR.Core.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\GHIElectronics.TinyCLR.Core.3.0.1.6000\build\net48\GHIElectronics.TinyCLR.Core.props'))" />
+  </Target>
+</Project>
